@@ -1,0 +1,238 @@
+:root{
+  --cream:#fff6e6;
+  --ink:#16130e;
+  --tan:#d9c79c;
+  --amber:#c9803a;
+  --purple:#50287b;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  font-family:"PT Sans","Trebuchet MS",Arial,sans-serif;
+  color:var(--ink);
+}
+
+/* 12sloupcová mřížka */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  column-gap:24px;
+  padding:0 5vw;
+  width:100%;
+}
+
+/* NAV */
+nav.grid{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:2;
+  background:rgba(80,40,123,.75);
+  color:#fff;
+  font-size:20px;
+  padding-top:30px;     /* výška pruhu nahoře */
+  padding-bottom:30px;  /* výška pruhu dole */
+}
+nav .links{
+  grid-column:1 / span 6;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-right:4px;
+}
+nav a.on{
+  color:var(--amber);
+}
+
+/* HERO – tady je vložený obrázek */
+.hero{
+  position:relative;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(20,28,19,.55), rgba(20,28,19,.55)),
+    url("robin_hood.jpg") center / cover no-repeat,
+    #2a3a28;
+  color:#fff;
+  text-align:center;
+  align-content:center;
+  display:grid;
+}
+.hero .t{
+  grid-column:3 / span 8;
+}
+.hero .icon{
+  position:absolute;                
+  right:5vw;                       
+  top:50%;                          
+  transform:translateY(-50%);
+  font-size:clamp(29px,4.5vw,63px); 
+  color:var(--amber);               
+}
+.hero h1{
+  margin:0;
+  font-size:clamp(40px,7vw,96px);
+  letter-spacing:.5px;
+  text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.hero .s{
+  font-size:clamp(16px,2vw,28px);
+  letter-spacing:1px;
+  margin-top:4px;
+}
+.hero .w{
+  font-size:12px;
+  opacity:.85;
+  margin-top:8px;
+}
+
+/* INTRO */
+.intro{
+  padding-top:64px;
+  padding-bottom:80px;
+  text-align:center;
+}
+.note{
+  grid-column:4 / span 6;
+  padding:48px 40px;
+  border-radius:12px;
+  background:
+    linear-gradient(rgba(70,50,25,.45), rgba(70,50,25,.45)),
+    url("paper.jpg") center / cover no-repeat,
+    #9a8160;
+  color:#fff;
+  font-style:italic;
+  font-weight:700;
+  font-size:clamp(16px,1.6vw,22px);
+  line-height:1.55;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.intro p.b{
+  grid-column:4 / span 6;
+  margin:64px 0 0;
+  font-weight:700;
+  font-size:clamp(16px,1.6vw,22px);
+  line-height:1.5;
+}
+
+/* divadlo */
+.cta{
+    position:relative;
+  min-height:100vh;
+  background:
+   linear-gradient(rgba(20,28,19,.55), rgba(20,28,19,.55)),
+    url("divadlo.jpg") center / cover no-repeat,
+     #2a3a28;
+  color:#fff;
+  text-align:center;
+  align-content:center;
+  display:grid;
+}
+.cta .in{
+  grid-column:4 / span 6;
+}
+.cta h2{
+  margin:0;
+  font-size:clamp(24px,3vw,40px);
+}
+.cta p{
+  margin:6px 0 20px;
+  font-size:clamp(14px,1.4vw,18px);
+  text-transform:uppercase;
+}
+.btn{
+  display:inline-block;
+  background:var(--tan);
+  color:var(--ink);
+  font-weight:700;
+  font-size:13px;
+  text-transform:uppercase;
+  padding:12px 24px;
+  border-radius:4px;
+  text-decoration:none;
+}
+.btn:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:2px;
+}
+
+/* VIDEO */
+.video{
+  padding-top:80px;
+  padding-bottom:120px;
+  text-align:center;
+}
+.video h2{
+  grid-column:4 / span 6;
+  margin:0 0 40px;
+  font-size:clamp(22px,2.4vw,34px);
+  line-height:1.35;
+}
+.vbox{
+  grid-column:3 / span 8;
+  aspect-ratio:16/9;
+  background:#d9d9d9;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  font-weight:700;
+}
+
+/* FOOTER */
+/* FOOTER */
+footer{
+  background:#4b2a77; /* fialová z referenčního screenshotu */
+  color:#fff;
+  font-size:18px;
+  padding-top:40px;
+  padding-bottom:40px;
+  align-items:center;
+}
+footer .logo{
+  grid-column:2 / span 2;
+}
+.footer-logo{
+  display:block;
+  font-size:110px;      /* velikost loga v patičce */
+  color:var(--tan);
+}
+footer .socials{
+  grid-column:5 / span 3;
+}
+footer .location{
+  grid-column:8 / span 4;
+  border-left:1px solid rgba(255,255,255,.35);
+  padding-left:48px;
+}
+footer h3{
+  margin:0 0 10px;
+  font-size:26px;
+  text-transform:uppercase;
+}
+footer ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  line-height:1.7;
+}
+footer li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+footer .ico{
+  flex:none;
+  font-size:22px;
+}
+
+/* MOBIL – všechno přes celou šířku */
+@media (max-width:768px){
+  .hero .t,.note,.intro p.b,.cta .in,.video h2,.vbox,
+  nav .links,footer .socials,footer .location{grid-column:1 / -1}
+  footer .location{border-left:0;padding-left:0;margin-top:24px}
+}
