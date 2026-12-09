@@ -319,7 +319,7 @@ footer .ico{
   /* navigace: logo vlevo, hamburger vpravo */
   nav.grid{padding-top:20px;padding-bottom:20px}
   nav .logo{grid-column:1 / span 6;grid-row:1;justify-self:start;height:84px}
-    .burger{
+   .burger{
     display:block;
     grid-column:7 / -1;
     grid-row:1;
@@ -328,7 +328,7 @@ footer .ico{
     padding:14px 0;
     cursor:pointer;
   }
-   .burger span,.burger span::before,.burger span::after{
+  .burger span,.burger span::before,.burger span::after{
     content:"";
     display:block;
     height:3px;
@@ -337,13 +337,22 @@ footer .ico{
   .burger span{position:relative}
   .burger span::before{position:absolute;top:-11px;left:0;right:0}
   .burger span::after{position:absolute;top:11px;left:0;right:0}
-  nav .links{
+
+   nav .links{
     grid-column:1 / -1;
     grid-row:2;
-    display:none;
+    display:none;                /* zavřené menu */
     padding-top:12px;
+    font-size:0;                 /* schová oddělovače „|“ */
   }
-  .menu-toggle:checked ~ .links{display:block}
+  nav .links a{
+    display:block;               /* odkazy pod sebou */
+    margin:0;
+    padding:12px 0;
+    font-size:16px;
+    border-top:1px solid rgba(255,255,255,.2);
+  }
+  .menu-toggle:checked ~ .links{display:block}   /* otevřené menu */
 
  /* hero */
   .hero{
